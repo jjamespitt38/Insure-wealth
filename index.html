@@ -1,0 +1,431 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="th"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;InsureWealth - Smart Financial Planner&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PWA &amp; Mobile Optimization Meta Tags --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#0f172a"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chart.js --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;display=swap');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Kanit', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* บังคับให้หน้าเว็บสูงเต็มจออุปกรณ์เสมอ */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html, body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.safe-bottom {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: env(safe-area-inset-bottom);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* สไตล์ของ Slider ให้ดูพรีเมียมขึ้น */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=range] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=range]::-webkit-slider-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2563eb;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: -8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 3px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type=range]::-webkit-slider-runnable-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom Scrollbar */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Animation */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in { animation: fadeIn 0.3s ease-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="flex flex-col md:flex-row h-screen"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Mobile Navigation Bar (Bottom) - เฉพาะมือถือ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-50 flex justify-around items-center h-16 safe-bottom"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('dashboard')" class="mobile-nav-btn flex flex-col items-center text-slate-400" id="m-nav-dashboard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="activity" class="w-6 h-6"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-[10px] mt-1"&gt;หน้าหลัก&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('sandbox')" class="mobile-nav-btn flex flex-col items-center text-slate-400" id="m-nav-sandbox"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="calculator" class="w-6 h-6"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-[10px] mt-1"&gt;จำลอง&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('vault')" class="mobile-nav-btn flex flex-col items-center text-slate-400" id="m-nav-vault"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="plus-circle" class="w-8 h-8 text-blue-600"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-[10px] mt-1 text-blue-600"&gt;เพิ่มข้อมูล&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('vault')" class="mobile-nav-btn flex flex-col items-center text-slate-400" id="m-nav-vault"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="wallet" class="w-6 h-6"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-[10px] mt-1"&gt;คลัง&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="mobile-nav-btn flex flex-col items-center text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="user" class="w-6 h-6"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-[10px] mt-1"&gt;โปรไฟล์&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Desktop Sidebar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;aside id="sidebar" class="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-8 flex items-center space-x-3 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="shield-check" class="w-8 h-8 text-blue-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-xl font-bold tracking-tight"&gt;InsureWealth&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;nav class="flex-1 px-4 space-y-2" id="desktop-nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- JS will render here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-6 border-t border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold"&gt;P&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm font-medium text-white"&gt;PMO Planner&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-slate-500"&gt;Pro License&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/aside&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 flex flex-col w-full overflow-hidden bg-slate-50 relative min-w-0 pb-16 md:pb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="h-16 bg-white border-b flex items-center justify-between px-6 shrink-0 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 id="header-title" class="text-lg font-bold text-slate-800"&gt;Dashboard&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="p-2 text-slate-400 hover:bg-slate-100 rounded-full relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="bell" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden hidden sm:block"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="avatar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Dynamic Content Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex-1 overflow-auto p-4 md:p-8 no-scrollbar" id="content-area"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- SECTION: DASHBOARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="view-dashboard" class="view-section fade-in space-y-6 max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-12 h-12 rounded-xl flex items-center justify-center bg-indigo-50 text-indigo-600"&gt;&lt;i data-lucide="shield"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;&lt;p class="text-xs font-medium text-slate-400"&gt;ทุนประกันรวม&lt;/p&gt;&lt;p class="text-lg font-bold text-slate-800"&gt;฿5.0M&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-50 text-emerald-600"&gt;&lt;i data-lucide="coins"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;&lt;p class="text-xs font-medium text-slate-400"&gt;มูลค่าเงินสด&lt;/p&gt;&lt;p class="text-lg font-bold text-slate-800"&gt;฿1.25M&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-50 text-blue-600"&gt;&lt;i data-lucide="landmark"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;&lt;p class="text-xs font-medium text-slate-400"&gt;กู้ได้สูงสุด&lt;/p&gt;&lt;p class="text-lg font-bold text-slate-800"&gt;฿980k&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-12 h-12 rounded-xl flex items-center justify-center bg-rose-50 text-rose-600"&gt;&lt;i data-lucide="calendar-check"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;&lt;p class="text-xs font-medium text-slate-400"&gt;เบี้ยปีนี้&lt;/p&gt;&lt;p class="text-lg font-bold text-slate-800"&gt;฿250k&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-[400px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-slate-800 mb-4 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="trending-up" class="w-4 h-4 mr-2 text-blue-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>วิเคราะห์กระแสเงินสด</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="h-[300px]"&gt;&lt;canvas id="dashChart"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-slate-800 mb-2"&gt;ข้อแนะนำด่วน&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-4 bg-blue-50 rounded-xl border border-blue-100 space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs font-bold text-blue-700"&gt;💡 โอกาสทำ Arbitrage&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[11px] text-blue-600"&gt;คุณมีมูลค่าเงินสดที่กู้ได้ในดอกเบี้ย 6% สามารถนำไปพักในกองทุนตราสารหนี้ช่วงตลาดปรับฐานได้&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-4 bg-amber-50 rounded-xl border border-amber-100 space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs font-bold text-amber-700"&gt;⚠️ จุด Optimization&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[11px] text-amber-600"&gt;สิ้นปีหน้า กรมธรรม์ฉบับที่ 2 จะมี IRR สูงสุดที่ 3.2% เป็นจังหวะดีในการพิจารณาเวนคืนเพื่อไปเป้าหมายอื่น&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- SECTION: SANDBOX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="view-sandbox" class="view-section fade-in space-y-6 max-w-6xl mx-auto hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="p-3 bg-blue-600 text-white rounded-xl shadow-lg shadow-blue-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="calculator"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 class="text-xl font-bold text-slate-800"&gt;Strategy Sandbox&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-400" id="sb-age-label"&gt;จำลอง ณ สิ้นปีที่ 5 (อายุ 39 ปี)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full md:w-64"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="range" id="sb-slider" min="1" max="10" step="1" value="5" class="mt-2" oninput="updateSandbox(this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="p-4 bg-slate-50 rounded-xl border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-400"&gt;เบี้ยประกันสะสม&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xl font-bold text-slate-800" id="sb-total-paid"&gt;฿0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-emerald-600"&gt;มูลค่าเงินสดเวนคืน&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xl font-bold text-emerald-700" id="sb-cv"&gt;฿0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="sb-status-box" class="p-4 rounded-xl border"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs" id="sb-status-label"&gt;กำไร/ขาดทุน&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xl font-bold" id="sb-status-val"&gt;฿0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="md:col-span-2 h-[320px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;canvas id="sbChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- SECTION: VAULT (Input) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="view-vault" class="view-section fade-in space-y-6 max-w-4xl mx-auto hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-xl font-bold text-slate-800"&gt;Policy Input Vault&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-lg shadow-blue-100 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="save" class="w-4 h-4 mr-2"&gt;&lt;/i&gt; บันทึกข้อมูล</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="text-xs font-bold text-slate-500"&gt;ชื่อแบบประกัน&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" placeholder="เช่น 10/5 Smart Wealth" class="w-full p-3 bg-slate-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="text-xs font-bold text-slate-500"&gt;ทุนประกัน (Sum Assured)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" value="1000000" class="w-full p-3 bg-slate-50 border-none rounded-xl text-sm outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="overflow-hidden rounded-xl border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-sm text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="bg-slate-50 text-slate-500 text-[10px] uppercase font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th class="px-4 py-3"&gt;สิ้นปีที่&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th class="px-4 py-3"&gt;เงินคืน&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th class="px-4 py-3"&gt;มูลค่าเงินสด (CV)&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody class="divide-y divide-slate-50" id="vault-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- JS will render --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Core Data ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const policyData = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 1, age: 35, premium: 100000, cumPremium: 100000, cb: 0, cv: 0, loan: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 2, age: 36, premium: 100000, cumPremium: 200000, cb: 10000, cv: 50000, loan: 40000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 3, age: 37, premium: 100000, cumPremium: 300000, cb: 10000, cv: 180000, loan: 144000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 4, age: 38, premium: 100000, cumPremium: 400000, cb: 10000, cv: 320000, loan: 256000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 5, age: 39, premium: 100000, cumPremium: 500000, cb: 10000, cv: 450000, loan: 360000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 6, age: 40, premium: 0, cumPremium: 500000, cb: 10000, cv: 470000, loan: 376000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 7, age: 41, premium: 0, cumPremium: 500000, cb: 10000, cv: 490000, loan: 392000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 8, age: 42, premium: 0, cumPremium: 500000, cb: 10000, cv: 510000, loan: 408000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 9, age: 43, premium: 0, cumPremium: 500000, cb: 10000, cv: 530000, loan: 424000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ year: 10, age: 44, premium: 0, cumPremium: 500000, cb: 500000, cv: 0, loan: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let activeTab = 'dashboard';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let dashChart, sbChart;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Utils ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const formatB = (v) =&gt; new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', maximumFractionDigits: 0 }).format(v);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Navigation ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const navItems = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'dashboard', icon: 'activity', label: 'Dashboard' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'sandbox', icon: 'calculator', label: 'Sandbox' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'vault', icon: 'wallet', label: 'Vault' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function switchTab(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>activeTab = id;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.view-section').forEach(v =&gt; v.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`view-${id}`).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('header-title').innerText = id.charAt(0).toUpperCase() + id.slice(1);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Navigation Highlights</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateNavHighlights();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Re-render charts</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (id === 'dashboard' &amp;&amp; dashChart) dashChart.resize();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (id === 'sandbox' &amp;&amp; sbChart) sbChart.resize();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateNavHighlights() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Desktop</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const desktopNav = document.getElementById('desktop-nav');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>desktopNav.innerHTML = navItems.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('${item.id}')" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${activeTab === item.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-900' : 'hover:bg-slate-800'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="${item.icon}" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-medium text-sm"&gt;${item.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Mobile</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.mobile-nav-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const id = btn.id.replace('m-nav-', '');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (id === activeTab) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('text-blue-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('text-slate-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('text-blue-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('text-slate-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Sandbox Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateSandbox(year) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = policyData[year - 1];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sb-age-label').innerText = `จำลอง ณ สิ้นปีที่ ${year} (อายุ ${data.age} ปี)`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sb-total-paid').innerText = formatB(data.cumPremium);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sb-cv').innerText = formatB(data.cv);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diff = data.cv - data.cumPremium;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const valEl = document.getElementById('sb-status-val');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const boxEl = document.getElementById('sb-status-box');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>valEl.innerText = `${diff &gt;= 0 ? '+' : ''}${formatB(diff)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diff &gt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>boxEl.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-100 text-emerald-700";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>boxEl.className = "p-4 rounded-xl border bg-rose-50 border-rose-100 text-rose-700";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Charts Initialization ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initCharts() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chartConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>plugins: { legend: { display: false } },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scales: {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: { grid: { display: false }, ticks: { font: { size: 10 } } },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: { grid: { display: false }, ticks: { font: { size: 10 } } }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Dashboard</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx1 = document.getElementById('dashChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dashChart = new Chart(ctx1, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>labels: policyData.map(p =&gt; p.year),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>datasets: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: 'เงินออก', data: policyData.map(p =&gt; p.premium), backgroundColor: '#fda4af', borderRadius: 6 },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: 'เงินเข้า', data: policyData.map(p =&gt; p.cb), backgroundColor: '#6ee7b7', borderRadius: 6 }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: chartConfig</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Sandbox</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx2 = document.getElementById('sbChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sbChart = new Chart(ctx2, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'line',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>labels: policyData.map(p =&gt; p.year),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>datasets: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: 'เบี้ยสะสม', data: policyData.map(p =&gt; p.cumPremium), borderColor: '#f43f5e', fill: false, tension: 0.4 },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: 'มูลค่าเงินสด', data: policyData.map(p =&gt; p.cv), borderColor: '#10b981', fill: true, backgroundColor: 'rgba(16, 185, 129, 0.1)', tension: 0.4 }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: chartConfig</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Vault Render ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderVaultTable() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const vTable = document.getElementById('vault-table');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>vTable.innerHTML = Array.from({ length: 5 }).map((_, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr class="hover:bg-slate-50 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="px-4 py-4 font-bold text-slate-700"&gt;${i + 1}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="px-4 py-2"&gt;&lt;input type="number" value="10000" class="w-full p-2 bg-transparent outline-none text-right"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="px-4 py-2"&gt;&lt;input type="number" value="${i * 20000}" class="w-full p-2 bg-transparent outline-none text-right"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Init ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateNavHighlights();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>initCharts();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateSandbox(5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderVaultTable();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
